@@ -1,0 +1,249 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: #f1f5f9;
+    line-height: 1.7;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #111a30;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span,
+.hero h1 span {
+    color: #38bdf8;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background: linear-gradient(135deg, #111a30, #172554);
+}
+
+.tag {
+    color: #38bdf8;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #cbd5e1;
+    max-width: 650px;
+    margin: 15px auto 25px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.primary-btn:hover {
+    background: #0369a1;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 70px 25px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2,
+.about h2 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.section-heading p,
+.about p {
+    color: #cbd5e1;
+}
+
+.panel {
+    background: #151f35;
+    padding: 30px;
+    border: 1px solid #293957;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.panel h3 {
+    color: #38bdf8;
+    margin: 23px 0 8px;
+}
+
+.panel h3:first-child {
+    margin-top: 0;
+}
+
+.panel p {
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 110px;
+    background: #0b1020;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 14px;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: 2px solid #0284c7;
+}
+
+.result {
+    margin-top: 20px;
+}
+
+.warning {
+    color: #fbbf24 !important;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.attack-info {
+    margin-top: 22px;
+    padding: 20px;
+    background: #102c35;
+    border: 1px solid #0e7490;
+    border-radius: 10px;
+    color: #bae6fd;
+    overflow-wrap: anywhere;
+}
+
+.attack-info h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.attack-info p {
+    margin: 8px 0;
+}
+
+.analysis-result {
+    border-color: #0e7490;
+    background: #102c35;
+}
+
+.about {
+    text-align: center;
+}
+
+.formula {
+    background: #151f35;
+    border: 1px solid #293957;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    color: #38bdf8;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.feature-list {
+    text-align: left;
+    max-width: 600px;
+    margin: 20px auto;
+    color: #cbd5e1;
+}
+
+.feature-list li {
+    margin: 10px 0;
+}
+
+footer {
+    background: #111a30;
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+}

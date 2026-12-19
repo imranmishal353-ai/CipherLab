@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CipherLab | Learn XOR</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #081426;
+      color: #eaf4ff;
+      padding: 30px 18px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #35d6e8;
+      margin-bottom: 12px;
+    }
+
+    .intro {
+      color: #b9c9dc;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .panel {
+      background: #11243d;
+      border: 1px solid #294564;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 8px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      background: #081426;
+      color: white;
+      border: 1px solid #42617f;
+      border-radius: 7px;
+      font-size: 17px;
+      letter-spacing: 3px;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 12px 20px;
+      background: #16b8ce;
+      color: #061525;
+      border: none;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #52e2ed;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 18px;
+      background: #081426;
+      border-radius: 8px;
+      line-height: 2;
+      overflow-wrap: anywhere;
+    }
+
+    .highlight {
+      color: #35d6e8;
+      font-weight: bold;
+    }
+
+    .error {
+      color: #ff9b9b;
+      margin-top: 12px;
+    }
+
+    .back {
+      display: inline-block;
+      color: #35d6e8;
+      margin-bottom: 25px;
+      text-decoration: none;
+    }
+
+    .explanation {
+      color: #c4d5e8;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <a class="back" href="index.html">← Back to CipherLab</a>
+
+    <h1>Interactive XOR Learning</h1>
+
+    <p class="intro">
+      Learn how the Vernam Cipher uses the XOR operation
+      to encrypt and decrypt binary data.
+    </p>
+
+    <section class="panel">
+      <h2>Try XOR Encryption</h2>
+
+      <label for="plain">Plaintext (8-bit binary)</label>
+      <input id="plain" value="10101010" maxlength="8">
+
+      <label for="key">Secret Key (8-bit binary)</label>
+      <input id="key" value="11001100" maxlength="8">
+
+      <button onclick="encrypt()">Show Encryption</button>
+
+      <div class="result" id="encryptionResult">
+        Enter binary values and click the button.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Try XOR Decryption</h2>
+
+      <label for="cipher">Ciphertext (8-bit binary)</label>
+      <input id="cipher" value="01100110" maxlength="8">
+
+      <label for="decryptKey">Same Secret Key (8-bit binary)</label>
+      <input id="decryptKey" value="11001100" maxlength="8">
+
+      <button onclick="decrypt()">Show Decryption</button>
+
+      <div class="result" id="decryptionResult">
+        Enter ciphertext and key to see the original data.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>How XOR Works</h2>
+
+      <div class="explanation">
+        <p><b>Rule 1:</b> 0 XOR 0 = 0</p>
+        <p><b>Rule 2:</b> 0 XOR 1 = 1</p>
+        <p><b>Rule 3:</b> 1 XOR 0 = 1</p>
+        <p><b>Rule 4:</b> 1 XOR 1 = 0</p>
+        <br>
+        <p>
+          <span class="highlight">Encryption:</span>
+          Plaintext XOR Key = Ciphertext
+        </p>
+        <p>
+          <span class="highlight">Decryption:</span>
+          Ciphertext XOR Same Key = Plaintext
+        </p>
+        <br>
+        <p>
+          XOR has a special property: applying the same key
+          twice restores the original data.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function validBinary(value) {
+      return /^[01]{8}$/.test(value);
+    }
+
+    function xor(a, b) {
+      let result = "";
+
+      for (let i = 0; i < 8; i++) {
+        result += a[i] === b[i] ? "0" : "1";
+      }
+
+      return result;
+    }
+
+    function encrypt() {
+      const plain = document.getElementById("plain").value.trim();
+      const key = document.getElementById("key").value.trim();
+      const output = document.getElementById("encryptionResult");
+
+      if (!validBinary(plain) || !validBinary(key)) {
+        output.innerHTML =
+          '<p class="error">Please enter exactly 8 binary digits (0 or 1) in both fields.</p>';
+        return;
+      }
+
+      const cipher = xor(plain, key);
+
+      output.innerHTML = `
+        <p>Plaintext: <span class="highlight">${plain}</span></p>
+        <p>Secret Key: <span class="highlight">${key}</span></p>
+        <p>--------------------</p>
+        <p>Ciphertext: <span class="highlight">${cipher}</span></p>
+      `;
+
+      document.getElementById("cipher").value = cipher;
+      document.getElementById("decryptKey").value = key;
+    }
+
+    function decrypt() {
+      const cipher = document.getElementById("cipher").value.trim();
+      const key = document.getElementById("decryptKey").value.trim();
+      const output = document.getElementById("decryptionResult");
+
+      if (!validBinary(cipher) || !validBinary(key)) {
+        output.innerHTML =
+          '<p class="error">Please enter exactly 8 binary digits (0 or 1) in both fields.</p>';
+        return;
+      }
+
+      const plain = xor(cipher, key);
+
+      output.innerHTML = `
+        <p>Ciphertext: <span class="highlight">${cipher}</span></p>
+        <p>Secret Key: <span class="highlight">${key}</span></p>
+        <p>--------------------</p>
+        <p>Original Plaintext: <span class="highlight">${plain}</span></p>
+      `;
+    }
+  </script>
+</body>
+</html>

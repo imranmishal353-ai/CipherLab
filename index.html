@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherLab | Vernam One-Time Pad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Cipher<span>Lab</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#encrypt">Encryption</a>
+        <a href="#decrypt">Decryption</a>
+        <a href="#attack">Attack Simulator</a>
+        <a href="#security">Security</a>
+        <a href="#countermeasures">Protection</a>
+        <a href="learning.html">Learn XOR</a>
+        <a href="application.html">Applications</a>
+        <a href="#about">About</a>
+        
+    </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <p class="tag">INFORMATION SECURITY PROJECT</p>
+    <h1>Vernam Cipher <span>One-Time Pad</span></h1>
+    <p>
+        Explore encryption, decryption, security vulnerabilities
+        and the principles of cryptography.
+    </p>
+    <a href="#encrypt" class="primary-btn">Start Encryption</a>
+</section>
+
+<!-- ENCRYPTION -->
+<section class="container" id="encrypt">
+    <div class="section-heading">
+        <p class="tag">MODULE 01</p>
+        <h2>Encryption</h2>
+        <p>Convert plaintext into encrypted ciphertext.</p>
+    </div>
+
+    <div class="panel">
+        <label for="plainText">Enter Plaintext</label>
+        <textarea id="plainText"
+            placeholder="Enter your secret message..."></textarea>
+
+        <button onclick="encryptMessage()" class="primary-btn">
+            Generate Key & Encrypt
+        </button>
+
+        <div class="result">
+            <label>Generated Random Key (Base64)</label>
+            <textarea id="generatedKey" readonly></textarea>
+
+            <label>Encrypted Ciphertext (Base64)</label>
+            <textarea id="cipherText" readonly></textarea>
+        </div>
+
+        <p class="warning">
+            Save your key securely. Never reuse it.
+        </p>
+    </div>
+</section>
+
+<!-- DECRYPTION -->
+<section class="container" id="decrypt">
+    <div class="section-heading">
+        <p class="tag">MODULE 02</p>
+        <h2>Decryption</h2>
+        <p>Recover the original message using its secret key.</p>
+    </div>
+
+    <div class="panel">
+        <label for="inputCipher">Ciphertext (Base64)</label>
+        <textarea id="inputCipher"
+            placeholder="Enter ciphertext..."></textarea>
+
+        <label for="inputKey">Secret Key (Base64)</label>
+        <textarea id="inputKey"
+            placeholder="Enter matching key..."></textarea>
+
+        <button onclick="decryptMessage()" class="primary-btn">
+            Decrypt Message
+        </button>
+
+        <div class="result">
+            <label>Decrypted Plaintext</label>
+            <textarea id="decryptedText" readonly></textarea>
+        </div>
+    </div>
+</section>
+
+<!-- ATTACK SIMULATOR -->
+<section class="container" id="attack">
+    <div class="section-heading">
+        <p class="tag">MODULE 03</p>
+        <h2>Attack Simulator</h2>
+        <p>Understand the vulnerability caused by key reuse.</p>
+    </div>
+
+    <div class="panel">
+        <h3>Key Reuse Demonstration</h3>
+
+        <p>
+            Enter two messages with equal byte lengths.
+            The simulator intentionally uses one key for both.
+        </p>
+
+        <label for="messageOne">Message 1</label>
+        <textarea id="messageOne" placeholder="Example: HELLO"></textarea>
+
+        <label for="messageTwo">Message 2</label>
+        <textarea id="messageTwo" placeholder="Example: WORLD"></textarea>
+
+        <button onclick="runReuseDemo()" class="primary-btn">
+            Run Demonstration
+        </button>
+
+        <div class="result">
+            <label>Ciphertext 1</label>
+            <textarea id="attackCipherOne" readonly></textarea>
+
+            <label>Ciphertext 2</label>
+            <textarea id="attackCipherTwo" readonly></textarea>
+
+            <label>XOR of Both Ciphertexts</label>
+            <textarea id="attackXorResult" readonly></textarea>
+        </div>
+
+        <div id="attackExplanation" class="attack-info">
+            Demonstration results will appear here.
+        </div>
+    </div>
+</section>
+
+<!-- SECURITY ANALYSIS -->
+<section class="container" id="security">
+    <div class="section-heading">
+        <p class="tag">MODULE 05</p>
+        <h2>Security Analysis</h2>
+        <p>Study the strengths, attacks and limitations of OTP.</p>
+    </div>
+
+    <div class="panel">
+        <h3>1. Brute-Force Attack</h3>
+        <p>
+            A brute-force attack attempts different possible keys
+            until a possible plaintext is obtained.
+        </p>
+        <p>
+            A true One-Time Pad uses a random key as long as the
+            message. Its key space is enormous, making exhaustive
+            searching impractical for sufficiently long messages.
+            However, there is no simple way to identify the correct
+            plaintext from ciphertext alone.
+        </p>
+
+        <h3>2. Known-Plaintext Attack</h3>
+        <p>
+            In this attack, an attacker knows some plaintext and
+            its corresponding ciphertext.
+        </p>
+        <p>
+            With OTP, this reveals the corresponding key bytes
+            for that message only. If the key is never reused,
+            it does not reveal the key used for other messages.
+        </p>
+
+        <h3>3. Key Reuse Attack</h3>
+        <p>
+            Reusing a key for two messages allows an attacker to
+            XOR their ciphertexts and obtain the XOR of the
+            original plaintexts. This compromises perfect secrecy.
+        </p>
+
+        <h3>4. Key Distribution Problem</h3>
+        <p>
+            Both sender and receiver must securely obtain the same
+            random secret key. Transferring large keys securely
+            is difficult.
+        </p>
+
+        <h3>5. Lack of Authentication</h3>
+        <p>
+            Basic OTP encryption does not verify who sent a message
+            or whether its contents were modified.
+        </p>
+
+        <h3>6. Key Storage Risk</h3>
+        <p>
+            If an unauthorized person obtains the secret key,
+            they can decrypt the corresponding ciphertext.
+        </p>
+    </div>
+
+    <div class="panel analysis-result">
+        <h3>Overall Security Assessment</h3>
+        <p>
+            A correctly implemented One-Time Pad provides
+            information-theoretic perfect secrecy.
+        </p>
+        <p>
+            Its practical security depends on random key generation,
+            secrecy, equal length, single use and secure distribution.
+        </p>
+    </div>
+</section>
+
+<!-- COUNTERMEASURES -->
+<section class="container" id="countermeasures">
+    <div class="section-heading">
+        <p class="tag">MODULE 06</p>
+        <h2>Countermeasures</h2>
+        <p>Methods to maintain the security of One-Time Pad.</p>
+    </div>
+
+    <div class="panel">
+        <h3>1. Use Truly Random Keys</h3>
+        <p>
+            Generate keys using a cryptographically secure
+            random number generator.
+        </p>
+
+        <h3>2. Never Reuse a Key</h3>
+        <p>
+            Generate a completely new independent key for
+            every encrypted message.
+        </p>
+
+        <h3>3. Secure Key Distribution</h3>
+        <p>
+            Deliver secret keys through a secure channel
+            accessible only to authorized participants.
+        </p>
+
+        <h3>4. Protect Key Storage</h3>
+        <p>
+            Store secret keys securely and restrict
+            unauthorized access.
+        </p>
+
+        <h3>5. Maintain Key Length</h3>
+        <p>
+            Ensure the key has exactly the same length
+            as the plaintext in bits.
+        </p>
+
+        <h3>6. Provide Message Authentication</h3>
+        <p>
+            Use a separately designed secure authentication
+            mechanism to detect unauthorized message changes.
+        </p>
+
+        <h3>7. Destroy Used Keys</h3>
+        <p>
+            Securely dispose of used key material so it cannot
+            accidentally be used again.
+        </p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="container about" id="about">
+    <p class="tag">MODULE 07</p>
+    <h2>About One-Time Pad</h2>
+
+    <p>
+        One-Time Pad is a symmetric encryption technique
+        that combines plaintext with a truly random secret key.
+        The key must be equal in length to the plaintext in bits
+        and must never be reused.
+    </p>
+
+    <div class="formula">
+        Encryption: C = P XOR K
+        <br><br>
+        Decryption: P = C XOR K
+    </div>
+
+    <h3>Important Properties</h3>
+
+    <ul class="feature-list">
+        <li>Symmetric encryption technique.</li>
+        <li>Uses a random secret key.</li>
+        <li>Requires a key equal in length to plaintext.</li>
+        <li>Each key must be used only once.</li>
+        <li>Provides perfect secrecy under correct conditions.</li>
+    </ul>
+
+    <h3>Real-Life Relevance</h3>
+    <p>
+        One-Time Pad has been used historically in diplomatic
+        and military communications. It remains an important
+        example in cryptography education and theoretical security.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <p>CipherLab | Information Security Project</p>
+    <p>Vernam Cipher — One-Time Pad</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

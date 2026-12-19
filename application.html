@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Applications | CipherLab</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1220;
+            color: #e5e7eb;
+            line-height: 1.7;
+            padding: 25px;
+        }
+
+        header {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        header h1 {
+            color: #22d3ee;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #a5b4c5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: #172235;
+            border: 1px solid #26364d;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 20px 0;
+        }
+
+        .card h2 {
+            color: #22d3ee;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+        }
+
+        .note {
+            border-left: 4px solid #22d3ee;
+            padding: 15px;
+            background: #132c3b;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #22d3ee;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>Real-Life Applications of One-Time Pad</h1>
+            <p>Understanding where OTP is useful and why it matters.</p>
+        </header>
+
+        <section class="card">
+            <h2>1. Diplomatic Communication</h2>
+            <p>
+                Governments have historically used One-Time Pads to protect
+                confidential messages exchanged between diplomats and
+                embassies.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>2. Military Communication</h2>
+            <p>
+                OTP has been used historically to protect sensitive military
+                communications. Its security depends on using a truly random,
+                secret key only once.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>3. Intelligence Communication</h2>
+            <p>
+                Intelligence organizations have historically used one-time
+                pads for protecting confidential information exchanged
+                between authorized individuals.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>4. Secure Offline Messages</h2>
+            <p>
+                OTP can be useful in situations where two parties already
+                have a securely shared random key and need to exchange
+                messages without relying on an online encryption service.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>5. Cryptography Education</h2>
+            <p>
+                OTP is an important educational example because it helps
+                students understand XOR operations, symmetric encryption,
+                key management, and perfect secrecy.
+            </p>
+        </section>
+
+        <div class="note">
+            <strong>Important:</strong>
+            One-Time Pad provides perfect secrecy only when its key is
+            truly random, as long as the message, kept secret, and never
+            reused. Managing and distributing such keys is difficult,
+            which limits its everyday practical use.
+        </div>
+
+        <a href="index.html">← Back to CipherLab</a>
+
+        <footer>
+            <p>CipherLab | Vernam Cipher / One-Time Pad Project</p>
+        </footer>
+
+    </div>
+</body>
+</html>
