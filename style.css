@@ -247,3 +247,243 @@ footer {
         padding: 20px;
     }
 }
+
+/* =====================================
+   INSIDE THE CIPHER - HOME DESIGN
+===================================== */
+
+.cipher-intro {
+    padding: 85px 7%;
+    background:
+        radial-gradient(ellipse at 50% 45%, #172b43 0%, #0b1020 75%);
+    border-top: 1px solid rgba(56, 189, 248, 0.15);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+.cipher-intro-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.cipher-intro-heading h2 {
+    font-size: 38px;
+    margin: 12px 0;
+    color: #ffffff;
+}
+
+.cipher-intro-heading h2 span {
+    color: #38bdf8;
+}
+
+.cipher-intro-heading p:last-child {
+    color: #aebfd2;
+    margin-top: 12px;
+}
+
+.cipher-visual {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px;
+    background: rgba(15, 29, 48, 0.85);
+    border: 1px solid #28506d;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+
+.cipher-topline {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #8ca9bf;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #263d55;
+}
+
+.live-indicator {
+    color: #38bdf8;
+}
+
+.cipher-flow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 40px 0;
+}
+
+.cipher-stage {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    padding: 25px 12px;
+    background: #111f33;
+    border: 1px solid #29445f;
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.cipher-stage:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.12);
+}
+
+.stage-number {
+    display: block;
+    text-align: left;
+    color: #718ba5;
+    font-size: 12px;
+}
+
+.stage-symbol {
+    display: block;
+    font-size: 34px;
+    color: #38bdf8;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.cipher-stage h3 {
+    color: #ffffff;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.cipher-stage p {
+    color: #9fb2c7;
+    font-size: 12px;
+    min-height: 40px;
+}
+
+.data-strip {
+    margin-top: 18px;
+    padding: 12px 5px;
+    background: #081321;
+    border: 1px solid #29445f;
+    border-radius: 7px;
+    color: #38bdf8;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.key-stage {
+    border-color: #287d91;
+}
+
+.key-stage .stage-symbol {
+    color: #5eead4;
+}
+
+.output-stage {
+    border-color: #386a9a;
+}
+
+.output-stage .stage-symbol {
+    color: #60a5fa;
+}
+
+.flow-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #38bdf8;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.cipher-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding-top: 25px;
+    border-top: 1px solid #263d55;
+}
+
+.cipher-equation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cipher-equation span {
+    color: #8ca9bf;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.cipher-equation strong {
+    color: #38bdf8;
+    font-size: 27px;
+}
+
+.cipher-bottom p {
+    color: #aebfd2;
+    max-width: 450px;
+    font-size: 14px;
+}
+
+.cipher-note {
+    max-width: 1100px;
+    margin: 25px auto 0;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 10px;
+}
+
+.note-mark {
+    color: #38bdf8;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.cipher-note p {
+    color: #b8c9d9;
+    font-size: 13px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 750px) {
+    .cipher-intro {
+        padding: 55px 18px;
+    }
+
+    .cipher-intro-heading h2 {
+        font-size: 29px;
+    }
+
+    .cipher-flow {
+        flex-direction: column;
+        padding: 25px 0;
+    }
+
+    .cipher-stage {
+        width: 100%;
+    }
+
+    .flow-connector {
+        transform: rotate(90deg);
+        margin: 5px;
+    }
+
+    .cipher-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cipher-visual {
+        padding: 18px;
+    }
+}
