@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherLab | Encryption</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Cipher<span>Lab</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="encryption.html">Encryption</a>
+        <a href="decryption.html">Decryption</a>
+        <a href="index.html#attack">Attack Simulator</a>
+        <a href="index.html#security">Security</a>
+        <a href="index.html#countermeasures">Protection</a>
+        <a href="learning.html">Learn XOR</a>
+        <a href="application.html">Applications</a>
+        <a href="index.html#about">About</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+    <p class="tag">CIPHERLAB / MODULE 01</p>
+    <h1>Message <span>Encryption</span></h1>
+    <p>
+        Convert your plaintext into secure ciphertext
+        using the Vernam One-Time Pad technique.
+    </p>
+</section>
+
+<section class="container">
+
+    <div class="section-heading">
+        <p class="tag">ENCRYPTION WORKSPACE</p>
+        <h2>Encrypt Your Message</h2>
+        <p>Enter plaintext to generate a random key and ciphertext.</p>
+    </div>
+
+    <div class="panel">
+
+        <label for="plainText">Enter Plaintext</label>
+        <textarea id="plainText"
+            placeholder="Enter your secret message..."></textarea>
+
+        <button onclick="encryptMessage()" class="primary-btn">
+            Generate Key & Encrypt
+        </button>
+
+        <div class="result">
+
+            <label for="generatedKey">
+                Generated Random Key (Base64)
+            </label>
+
+            <textarea id="generatedKey" readonly
+                placeholder="Generated key will appear here..."></textarea>
+
+            <label for="cipherText">
+                Encrypted Ciphertext (Base64)
+            </label>
+
+            <textarea id="cipherText" readonly
+                placeholder="Ciphertext will appear here..."></textarea>
+
+        </div>
+
+        <p class="warning">
+            Save your key securely. Never reuse it.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>CipherLab | Information Security Project</p>
+    <p>Vernam Cipher — One-Time Pad</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

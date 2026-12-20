@@ -46,7 +46,7 @@ function encryptMessage() {
         const message =
             document.getElementById("plainText").value;
 
-        if (!message) {
+        if (!message.trim()) {
             alert("Please enter a message first!");
             return;
         }
@@ -54,34 +54,35 @@ function encryptMessage() {
         const encoder = new TextEncoder();
         const plaintext = encoder.encode(message);
 
-        // Generate a cryptographically secure random key
+        // Generate secure random key
         const key = new Uint8Array(plaintext.length);
         crypto.getRandomValues(key);
 
-        // Encrypt using XOR
+        // Perform XOR encryption
         const ciphertext = xorEncrypt(plaintext, key);
 
+        // Convert results into Base64
         const encodedKey = toBase64(key);
         const encodedCipher = toBase64(ciphertext);
 
+        // Display generated key
         document.getElementById("generatedKey").value =
             encodedKey;
 
+        // Display encrypted message
         document.getElementById("cipherText").value =
             encodedCipher;
-
-        document.getElementById("inputKey").value =
-            encodedKey;
-
-        document.getElementById("inputCipher").value =
-            encodedCipher;
-
-        document.getElementById("decryptedText").value = "";
 
     } catch (error) {
         alert("Encryption error: " + error.message);
     }
 }
+
+
+// =====================================
+// DECRYPTION
+// =====================================
+
 
 // =====================================
 // DECRYPTION
@@ -89,40 +90,50 @@ function encryptMessage() {
 
 function decryptMessage() {
     try {
+        // Get ciphertext and secret key
         const cipherInput =
-            document.getElementById("inputCipher").value;
+            document.getElementById("inputCipher").value.trim();
 
         const keyInput =
-            document.getElementById("inputKey").value;
+            document.getElementById("inputKey").value.trim();
 
-        if (!cipherInput.trim() || !keyInput.trim()) {
-            alert("Enter both ciphertext and secret key!");
+        // Check empty fields
+        if (!cipherInput || !keyInput) {
+            alert("Please enter both ciphertext and secret key!");
             return;
         }
 
+        // Convert Base64 into bytes
         const ciphertext = fromBase64(cipherInput);
         const key = fromBase64(keyInput);
 
+        // Check matching lengths
         if (ciphertext.length !== key.length) {
-            alert("Ciphertext and key lengths must match!");
+            alert("Error: Ciphertext and key lengths must match!");
             return;
         }
 
+        // XOR decryption
         const plaintext = xorEncrypt(ciphertext, key);
 
+        // Convert bytes into original text
         const decoder = new TextDecoder("utf-8", {
             fatal: true
         });
 
         const originalMessage = decoder.decode(plaintext);
 
+        // Display decrypted message
         document.getElementById("decryptedText").value =
             originalMessage;
 
+        alert("Decryption successful!");
+
     } catch (error) {
-        alert("Decryption failed. Check your ciphertext and key.");
+        alert("Decryption failed! Please check your ciphertext and key.");
     }
 }
+
 
 // =====================================
 // KEY REUSE ATTACK DEMONSTRATION
@@ -171,15 +182,9 @@ function runReuseDemo() {
             (byte, index) => byte === expectedResult[index]
         );
 
-        document.getElementById("attackCipherOne").value =
-            toBase64(ciphertext1);
-
-        document.getElementById("attackCipherTwo").value =
-            toBase64(ciphertext2);
-
-        document.getElementById("attackXorResult").value =
-            toBase64(xorResult);
-
+        document.getElementById("attackCipherOne").textContent = toBase64(ciphertext1);
+        document.getElementById("attackCipherTwo").textContent = toBase64(ciphertext2);
+        document.getElementById("attackXorResult").textContent = toBase64(xorResult);
         document.getElementById("attackExplanation").innerHTML = `
             <h3>Demonstration Complete!</h3>
             <p><strong>Same key reused:</strong> Yes</p>
@@ -197,4 +202,26 @@ function runReuseDemo() {
     } catch (error) {
         alert("Simulation failed: " + error.message);
     }
+}
+
+// =====================================
+// XOR LEARNING MODULE
+// =====================================
+
+function calculateXOR() {
+    const a = Number(document.getElementById("xorA").value);
+    const b = Number(document.getElementById("xorB").value);
+
+    const result = a ^ b;
+
+    document.getElementById("xorResult").innerHTML = `
+        <h3>XOR Calculation Result</h3>
+        <p>First Bit: ${a}</p>
+        <p>Second Bit: ${b}</p>
+        <p><strong>${a} XOR ${b} = ${result}</strong></p>
+        <p>${a === b
+            ? "Both bits are same, so result is 0."
+            : "Both bits are different, so result is 1."
+        }</p>
+    `;
 }

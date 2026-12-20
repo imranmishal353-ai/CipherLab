@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherLab | Decryption</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Cipher<span>Lab</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="encryption.html">Encryption</a>
+        <a href="decryption.html">Decryption</a>
+        <a href="index.html#attack">Attack Simulator</a>
+        <a href="index.html#security">Security</a>
+        <a href="index.html#countermeasures">Protection</a>
+        <a href="learning.html">Learn XOR</a>
+        <a href="application.html">Applications</a>
+        <a href="index.html#about">About</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+    <p class="tag">CIPHERLAB / MODULE 02</p>
+    <h1>Message <span>Decryption</span></h1>
+    <p>
+        Recover your original plaintext using its
+        corresponding secret One-Time Pad key.
+    </p>
+</section>
+
+<section class="container">
+
+    <div class="section-heading">
+        <p class="tag">DECRYPTION WORKSPACE</p>
+        <h2>Decrypt Your Message</h2>
+        <p>Enter your ciphertext and its matching secret key.</p>
+    </div>
+
+    <div class="panel">
+
+        <label for="inputCipher">
+            Ciphertext (Base64)
+        </label>
+
+        <textarea id="inputCipher"
+            placeholder="Enter encrypted ciphertext..."></textarea>
+
+        <label for="inputKey">
+            Secret Key (Base64)
+        </label>
+
+        <textarea id="inputKey"
+            placeholder="Enter your matching secret key..."></textarea>
+
+        <button onclick="decryptMessage()" class="primary-btn">
+            Decrypt Message
+        </button>
+
+        <div class="result">
+
+            <label for="decryptedText">
+                Decrypted Plaintext
+            </label>
+
+            <textarea id="decryptedText" readonly
+                placeholder="Original message will appear here..."></textarea>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>CipherLab | Information Security Project</p>
+    <p>Vernam Cipher — One-Time Pad</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

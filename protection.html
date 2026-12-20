@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherLab | Key Protection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">CipherLab</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="encryption.html">Encryption</a></li>
+            <li><a href="decryption.html">Decryption</a></li>
+            <li><a href="attack.html">Attack Simulator</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="protection.html">Protection</a></li>
+            <li><a href="learning.html">Learn XOR</a></li>
+            <li><a href="application.html">Applications</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Key Protection</h1>
+    <p>Learn how secret keys should be handled securely.</p>
+</section>
+
+<section class="container">
+
+    <div class="panel">
+        <h2>Why Is Key Protection Important?</h2>
+        <p>
+            In the One-Time Pad, the key is the most important part
+            of the encryption process. If an unauthorized person
+            obtains the key, they may decrypt the protected message.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2>Key Management Guidelines</h2>
+        <ul>
+            <li>Generate keys using a secure random source.</li>
+            <li>Keep secret keys confidential.</li>
+            <li>Never reuse a One-Time Pad key.</li>
+            <li>Use a key that is at least as long as the message.</li>
+            <li>Store keys in a secure location.</li>
+            <li>Share keys through a secure process.</li>
+            <li>Dispose of used keys securely.</li>
+        </ul>
+    </div>
+
+    <div class="panel">
+        <h2>Common Key Management Mistakes</h2>
+        <ul>
+            <li>Using the same key for multiple messages.</li>
+            <li>Using predictable or weak keys.</li>
+            <li>Sharing keys through insecure channels.</li>
+            <li>Keeping secret keys in publicly accessible locations.</li>
+        </ul>
+    </div>
+
+    <div class="panel">
+        <h2>Remember</h2>
+        <p>
+            Strong encryption depends not only on the algorithm
+            but also on proper key generation, storage, distribution,
+            and usage.
+        </p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 CipherLab | Information Security Project</p>
+</footer>
+
+</body>
+</html>

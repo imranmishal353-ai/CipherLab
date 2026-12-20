@@ -4,153 +4,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OTP Applications | CipherLab</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #0b1220;
-            color: #e5e7eb;
-            line-height: 1.7;
-            padding: 25px;
-        }
-
-        header {
-            text-align: center;
-            padding: 35px 15px;
-        }
-
-        header h1 {
-            color: #22d3ee;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            color: #a5b4c5;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: auto;
-        }
-
-        .card {
-            background: #172235;
-            border: 1px solid #26364d;
-            border-radius: 12px;
-            padding: 22px;
-            margin: 20px 0;
-        }
-
-        .card h2 {
-            color: #22d3ee;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            color: #cbd5e1;
-        }
-
-        .note {
-            border-left: 4px solid #22d3ee;
-            padding: 15px;
-            background: #132c3b;
-            border-radius: 6px;
-            margin: 20px 0;
-        }
-
-        a {
-            display: inline-block;
-            margin-top: 20px;
-            color: #22d3ee;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        footer {
-            text-align: center;
-            color: #94a3b8;
-            margin-top: 40px;
-        }
-    </style>
+    <title>CipherLab | Applications</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div class="container">
 
-        <header>
-            <h1>Real-Life Applications of One-Time Pad</h1>
-            <p>Understanding where OTP is useful and why it matters.</p>
-        </header>
+<header>
+    <nav class="navbar">
+        <h2 class="logo">CipherLab</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="encryption.html">Encryption</a></li>
+            <li><a href="decryption.html">Decryption</a></li>
+            <li><a href="attack.html">Attack Simulator</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="protection.html">Protection</a></li>
+            <li><a href="learning.html">Learn XOR</a></li>
+            <li><a href="application.html">Applications</a></li>
+        </ul>
+    </nav>
+</header>
 
-        <section class="card">
-            <h2>1. Diplomatic Communication</h2>
-            <p>
-                Governments have historically used One-Time Pads to protect
-                confidential messages exchanged between diplomats and
-                embassies.
-            </p>
-        </section>
+<section class="hero">
+    <h1>Applications of Vernam Cipher</h1>
+    <p>Explore where One-Time Pad encryption can be useful.</p>
+</section>
 
-        <section class="card">
-            <h2>2. Military Communication</h2>
-            <p>
-                OTP has been used historically to protect sensitive military
-                communications. Its security depends on using a truly random,
-                secret key only once.
-            </p>
-        </section>
+<section class="container">
 
-        <section class="card">
-            <h2>3. Intelligence Communication</h2>
-            <p>
-                Intelligence organizations have historically used one-time
-                pads for protecting confidential information exchanged
-                between authorized individuals.
-            </p>
-        </section>
-
-        <section class="card">
-            <h2>4. Secure Offline Messages</h2>
-            <p>
-                OTP can be useful in situations where two parties already
-                have a securely shared random key and need to exchange
-                messages without relying on an online encryption service.
-            </p>
-        </section>
-
-        <section class="card">
-            <h2>5. Cryptography Education</h2>
-            <p>
-                OTP is an important educational example because it helps
-                students understand XOR operations, symmetric encryption,
-                key management, and perfect secrecy.
-            </p>
-        </section>
-
-        <div class="note">
-            <strong>Important:</strong>
-            One-Time Pad provides perfect secrecy only when its key is
-            truly random, as long as the message, kept secret, and never
-            reused. Managing and distributing such keys is difficult,
-            which limits its everyday practical use.
-        </div>
-
-        <a href="index.html">← Back to CipherLab</a>
-
-        <footer>
-            <p>CipherLab | Vernam Cipher / One-Time Pad Project</p>
-        </footer>
-
+    <div class="panel">
+        <h2>1. Secure Communication</h2>
+        <p>
+            One-Time Pad encryption can protect confidential
+            messages when communicating parties have securely
+            shared random keys.
+        </p>
     </div>
+
+    <div class="panel">
+        <h2>2. Military Communication</h2>
+        <p>
+            Historically, one-time pads have been used for
+            protecting sensitive military communications.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2>3. Diplomatic Communication</h2>
+        <p>
+            One-time pads have also been used in diplomatic
+            communication to protect confidential information.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2>4. Educational Purposes</h2>
+        <p>
+            The Vernam Cipher is useful for learning basic
+            cryptography concepts, XOR operations, encryption,
+            decryption, and key management.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2>Project Application</h2>
+        <p>
+            CipherLab demonstrates how a message can be encrypted
+            and decrypted using the Vernam Cipher. It also includes
+            an educational key-reuse demonstration to explain
+            why a One-Time Pad key must never be reused.
+        </p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 CipherLab | Information Security Project</p>
+</footer>
+
 </body>
 </html>
