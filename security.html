@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherLab | Security Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">CipherLab</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="encryption.html">Encryption</a></li>
+            <li><a href="decryption.html">Decryption</a></li>
+            <li><a href="attack.html">Attack Simulator</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="protection.html">Protection</a></li>
+            <li><a href="learning.html">Learn XOR</a></li>
+            <li><a href="application.html">Applications</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Security Analysis</h1>
+    <p>Understanding the security properties of the Vernam Cipher.</p>
+</section>
+
+<section class="container">
+    <div class="panel">
+        <h2>What Makes Vernam Cipher Secure?</h2>
+        <p>
+            The Vernam Cipher uses the XOR operation to combine plaintext
+            with a secret key. Its security depends on the correct use
+            and protection of that key.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2>Perfect Secrecy</h2>
+        <p>
+            A properly implemented One-Time Pad provides perfect secrecy.
+            This means that the ciphertext does not reveal information
+            about the original plaintext.
+        </p>
+        <p>However, this security requires four important conditions:</p>
+        <ul>
+            <li>The key must be truly random.</li>
+            <li>The key must be as long as the plaintext.</li>
+            <li>The key must remain secret.</li>
+            <li>The key must be used only once.</li>
+        </ul>
+    </div>
+
+    <div class="panel">
+        <h2>Security Advantages</h2>
+        <ul>
+            <li>Provides perfect secrecy when correctly implemented.</li>
+            <li>Uses a simple XOR operation.</li>
+            <li>Does not require complex mathematical calculations.</li>
+            <li>Can protect messages when key requirements are fulfilled.</li>
+        </ul>
+    </div>
+
+    <div class="panel">
+        <h2>Security Limitations</h2>
+        <ul>
+            <li>Secure key distribution is difficult.</li>
+            <li>Long messages require equally long keys.</li>
+            <li>Keys must be stored and protected securely.</li>
+            <li>Reusing a key can expose information about messages.</li>
+        </ul>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 CipherLab | Information Security Project</p>
+</footer>
+
+</body>
+</html>
